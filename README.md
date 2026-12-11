@@ -30,7 +30,8 @@ Let us know by submitting an [issue](https://github.com/benday-inc/Benday.EfCore
 
 v11 is a ground-up modernization:
 
-- **.NET 10** and **EF Core 10**.
+- **.NET 10 with EF Core 10**, and **.NET 11 with EF Core 11** — the packages multi-target, so the
+  EF Core major version follows your target framework.
 - **Async throughout** — every repository and service method is async.
 - **Shared interface layer** via [`Benday.Common.Interfaces`](https://www.nuget.org/packages/Benday.Common.Interfaces/)
   (`IEntityIdentity<int>`, `IDeleteable`, `IAsyncReadableRepository<T,int>`, `IAsyncService<T,int>`).
@@ -47,6 +48,20 @@ v11 is a ground-up modernization:
 > `Benday.Common` (`IInt32Identity`) have all been removed. Types now live in feature
 > namespaces (`Benday.EfCore.SqlServer.Entities`, `.Repositories`, `.Adapters`, `.ServiceLayers`,
 > `.DomainModels`, `.Registration`).
+
+### On .NET 11 / EF Core 11
+
+When your app targets `net11.0` you get EF Core 11, which changes a few SQL Server defaults:
+
+- **Compatibility level defaults to 160 (SQL Server 2022).** For SQL Server 2019 or a database at a
+  lower compatibility level, pass provider options:
+  `options.UseConnectionString(connectionString, o => o.UseCompatibilityLevel(150));`
+  (and override `ConfigureSqlServer` on your `SqlServerDesignTimeDbContextFactory` subclass).
+- **Entra ID authentication moved out of `Microsoft.Data.SqlClient`.** If your connection string uses
+  `Authentication=Active Directory ...`, add a reference to `Microsoft.Data.SqlClient.Extensions.Azure`.
+
+See the [EF Core 11 breaking changes](https://learn.microsoft.com/ef/core/what-is-new/ef-core-11.0/breaking-changes)
+for the full list.
 
 ## The layers
 

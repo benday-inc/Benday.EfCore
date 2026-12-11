@@ -1,5 +1,6 @@
 using Benday.EfCore.Migrations;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
 
 namespace Benday.EfCore.SqlServer.Migrations;
 
@@ -17,6 +18,15 @@ public abstract class SqlServerDesignTimeDbContextFactory<TContext>
     protected override void ConfigureProvider(
         DbContextOptionsBuilder<TContext> optionsBuilder, string connectionString)
     {
-        optionsBuilder.UseSqlServer(connectionString);
+        optionsBuilder.UseSqlServer(connectionString, ConfigureSqlServer);
+    }
+
+    /// <summary>
+    /// Override to configure the SQL Server provider at design time, e.g.
+    /// <c>sqlServerOptions.UseCompatibilityLevel(150)</c> for databases older than SQL Server 2022
+    /// (EF Core 11 assumes compatibility level 160 by default). The default does nothing.
+    /// </summary>
+    protected virtual void ConfigureSqlServer(SqlServerDbContextOptionsBuilder sqlServerOptions)
+    {
     }
 }

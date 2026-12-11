@@ -5,7 +5,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Project Overview
 
 Two NuGet libraries providing base classes for the repository pattern, adapter pattern, and service
-layer pattern with EF Core. **Target .NET 10 / EF Core 10.**
+layer pattern with EF Core. **Multi-targets net10.0 (EF Core 10) and net11.0 (EF Core 11)** — the
+`BendayEfVersion` property in each csproj picks the EF Core / Microsoft.Extensions major per target framework.
 
 - **`Benday.EfCore`** — the provider-agnostic core: entities, domain models, adapters, the repository
   and service-layer base classes, DI registration, and a design-time DbContext factory base. Works
@@ -113,11 +114,14 @@ Everything provider-specific is isolated here:
 
 - **`UseConnectionString<TDbContext>(connectionString)`** — extension on `EfCoreRegistrationHelper`
   (namespace `Benday.EfCore.Registration`) that calls `ConfigureDbContext(o => o.UseSqlServer(...))`.
+  Takes an optional `Action<SqlServerDbContextOptionsBuilder>` (e.g. `o => o.UseCompatibilityLevel(150)`;
+  EF Core 11 defaults to compatibility level 160 / SQL Server 2022).
 - **`ApplyBendaySqlServerConcurrency(this ModelBuilder)`** — call once at the end of
   `OnModelCreating`; maps `CoreFieldsEntityBase.Timestamp` as `rowversion` (`.IsRowVersion()`) for
   every `CoreFieldsEntityBase`-derived entity in the model. This replaces the `[Timestamp]` attribute.
 - **`SqlServerDesignTimeDbContextFactory<TContext>`** — subclass of
-  `DefaultDesignTimeDbContextFactory<TContext>` that overrides `ConfigureProvider` with `UseSqlServer`.
+  `DefaultDesignTimeDbContextFactory<TContext>` that overrides `ConfigureProvider` with `UseSqlServer`;
+  override `ConfigureSqlServer` for provider options at design time.
 - **`EfCoreDiagnosticsCommandInterceptor`** + the **`WithQueryDiagnostics` / `WithQueryLogSink`**
   registration extensions (namespace `Benday.EfCore.Registration`) — the query-diagnostics capture
   engine and its wiring. They live here rather than in the core because `DbCommandInterceptor` /
