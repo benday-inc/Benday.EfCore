@@ -16,9 +16,18 @@ namespace Benday.EfCore.SqlServer.IntegrationTests;
 /// </summary>
 public abstract class IntegrationTestBase : TestClassBase
 {
+    /// <summary>
+    /// Database used by this test run. The name carries the runtime's major version
+    /// (e.g. <c>benday-efcore-sqlserver-net11</c>) because <c>dotnet test</c> runs the
+    /// net10.0 and net11.0 builds of this project at the same time, and each test wipes
+    /// its database -- sharing one would let the two runs clobber each other.
+    /// </summary>
+    protected static readonly string DatabaseName =
+        $"benday-efcore-sqlserver-net{Environment.Version.Major}";
+
     /// <summary>Connection string for the local dev SQL Server container.</summary>
-    protected const string ConnectionString =
-        "Server=localhost; Database=benday-efcore-sqlserver; User Id=sa; Password=Pa$$word; TrustServerCertificate=True";
+    protected static readonly string ConnectionString =
+        $"Server=localhost; Database={DatabaseName}; User Id=sa; Password=Pa$$word; TrustServerCertificate=True";
 
     private const string ServerProbeConnectionString =
         "Server=localhost; Database=master; User Id=sa; Password=Pa$$word; TrustServerCertificate=True; Connect Timeout=3";

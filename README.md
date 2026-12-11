@@ -164,7 +164,7 @@ The integration tests need SQL Server at `localhost` (`sa` / `Pa$$word`). Start 
 ./start-local-dev.ps1 -Remove  # recreate the container from scratch
 ```
 
-The `benday-efcore-sqlserver` database and its schema are created automatically via EF Core
+The `benday-efcore-sqlserver-net<major>` databases (one per target framework) and their schema are created automatically via EF Core
 migrations on first test run. When SQL Server is not reachable, the integration tests **skip**
 (rather than fail), so `dotnet test` on the whole solution stays green without a database.
 

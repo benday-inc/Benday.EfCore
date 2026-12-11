@@ -50,8 +50,9 @@ dotnet pack src/Benday.EfCore.Testing
 ./start-local-dev.ps1 -Remove    # recreate the container
 ```
 
-The `benday-efcore-sqlserver` database + schema are created automatically by EF Core migrations on
-first test run. When SQL Server is unreachable the integration tests **skip** (not fail), and the
+The test databases + schema are created automatically by EF Core migrations on first test run — one
+database per target framework (`benday-efcore-sqlserver-net10`, `benday-efcore-sqlserver-net11`), because
+`dotnet test` runs both builds at once and each test wipes its database. When SQL Server is unreachable the integration tests **skip** (not fail), and the
 project sets `--ignore-exit-code 8` so an all-skipped run still exits 0.
 
 ## Architecture
@@ -199,7 +200,7 @@ projects live under `test/`.
 - Test framework is **xUnit (xunit.v3)**, aligned with `Benday.Common.Testing` (`TestClassBase`,
   `AssertThat`, `.ShouldEqual`). Test projects are `OutputType=Exe` with
   `TestingPlatformDotnetTestSupport=true` so `dotnet test` works.
-- Integration tests expect SQL Server at `localhost`, database `benday-efcore-sqlserver`, user `sa`,
+- Integration tests expect SQL Server at `localhost`, database `benday-efcore-sqlserver-net<major>`, user `sa`,
   password `Pa$$word`; they self-skip when it's unavailable.
 - `TestApi` is the reference implementation showing how to build a complete aggregate (repository +
   adapter + `CoreFieldsServiceLayerBase` service) on top of the libraries — including the
@@ -207,7 +208,7 @@ projects live under `test/`.
   `SqlServerDesignTimeDbContextFactory` subclass.
 - Both libraries have XML doc comments on all public types/members (`GenerateDocumentationFile`).
 - The integration tests set `parallelizeTestCollections: false` in `xunit.runner.json` because every
-  test wipes the shared `benday-efcore-sqlserver` database; running test classes in parallel would let
+  test wipes its shared per-framework database; running test classes in parallel would let
   them clobber each other. `QueryDiagnosticsIntegrationTests` exercises the diagnostics stack end-to-end
   with a capturing `IEfCoreQueryLogSink` — the seed of a future `Benday.EfCore.Testing` query-count /
   N+1 assertion helper.
@@ -231,7 +232,7 @@ Tests run on Microsoft.Testing.Platform (`global.json`), so use MTP options in `
 `--report-xunit-trx`, not the VSTest-only `--logger "trx"` (which fails with exit code 5).
 
 **Required secrets:**
-- `NUGET_API_KEY` — NuGet.org API key for publishing
+- `NUGET_USER` — NuGet.org account name for trusted publishing (OIDC); no long-lived API key
 
 **Environment:**
 - `nuget-deploy` — optional GitHub environment for approval gates on the deploy job
