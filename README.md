@@ -5,7 +5,7 @@ Base classes for the **repository pattern**, **adapter pattern**, and **service 
 Targets .NET 10.0 (EF Core 10) and .NET 11.0 (EF Core 11).
 
 Written by Benjamin Day  
-Pluralsight Author | Microsoft MVP | Scrum.org Professional Scrum Trainer  
+Pluralsight Author | Microsoft MVP  
 https://www.benday.com  
 https://www.honestcheetah.com  
 info@benday.com  
