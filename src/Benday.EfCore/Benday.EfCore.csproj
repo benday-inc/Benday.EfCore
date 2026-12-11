@@ -12,15 +12,16 @@
     <Description>Provider-agnostic base classes for the repository pattern, adapter pattern, and service layer pattern with EF Core. Pair with a provider package such as Benday.EfCore.SqlServer. Hide your dependencies.</Description>
     <Authors>Benjamin Day</Authors>
     <Company>Benjamin Day Consulting, Inc.</Company>
-    <Copyright>2026</Copyright>
+    <Copyright>Copyright (c) Benjamin Day Consulting, Inc. All rights reserved.</Copyright>
     <AssemblyVersion>11.0.12.0</AssemblyVersion>
-    <Version>11.0.12-alpha</Version>
-    <PackageTags>efcore;repository;adapter;testability;architecture</PackageTags>
+    <Version>11.0.12</Version>
+    <PackageTags>efcore;entity-framework-core;repository;repository-pattern;adapter;service-layer;domain-model;aggregate;testability;architecture;dotnet</PackageTags>
+    <PackageReleaseNotes>v11.0.12: First stable v11 release. Provider-agnostic base classes for the repository, adapter, and service layer patterns, extracted from the former all-in-one Benday.EfCore.SqlServer package so they work with any EF Core provider. Multi-targets .NET 10 (EF Core 10) and .NET 11 (EF Core 11). Async throughout, shared contracts from Benday.Common.Interfaces, aggregate/dependent-entity save lifecycle, fluent DI registration via AddBendayEfCore, a design-time DbContext factory base, and opt-in query diagnostics with slow-query flagging and per-method attribution. Breaking from Benday.EfCore.SqlServer v10: types moved to Benday.EfCore.* namespaces, SqlEntityFramework* repository bases renamed to EfCore*, and the search predicate machinery was removed.</PackageReleaseNotes>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageIcon>bdc_mark_128_128.png</PackageIcon>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <PackageProjectUrl>https://github.com/benday-inc/Benday.EfCore.SqlServer</PackageProjectUrl>
-    <RepositoryUrl>https://github.com/benday-inc/Benday.EfCore.SqlServer.git</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/benday-inc/Benday.EfCore</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/benday-inc/Benday.EfCore</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
   </PropertyGroup>
 

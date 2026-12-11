@@ -231,6 +231,9 @@ GitHub Actions workflow: `.github/workflows/benday-efcore.yml`
 Tests run on Microsoft.Testing.Platform (`global.json`), so use MTP options in `dotnet test` — e.g.
 `--report-xunit-trx`, not the VSTest-only `--logger "trx"` (which fails with exit code 5).
 
+**Versioning:** the three packages share one version (`Version` / `AssemblyVersion` in each csproj under
+`src/`) -- bump all three together. v11 went stable at 11.0.12, continuing the 11.0.x-alpha sequence.
+
 **Required secrets:**
 - `NUGET_USER` — NuGet.org account name for trusted publishing (OIDC); no long-lived API key
 

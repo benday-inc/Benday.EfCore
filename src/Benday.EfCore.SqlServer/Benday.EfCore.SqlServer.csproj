@@ -12,15 +12,16 @@
     <Description>SQL Server wiring for Benday.EfCore: connection-string registration (UseConnectionString), rowversion optimistic concurrency (ApplyBendaySqlServerConcurrency), and a design-time DbContext factory base. Pairs with the provider-agnostic Benday.EfCore package. Hide your dependencies.</Description>
     <Authors>Benjamin Day</Authors>
     <Company>Benjamin Day Consulting, Inc.</Company>
-    <Copyright>2026</Copyright>
+    <Copyright>Copyright (c) Benjamin Day Consulting, Inc. All rights reserved.</Copyright>
     <AssemblyVersion>11.0.12.0</AssemblyVersion>
-    <Version>11.0.12-alpha</Version>
-    <PackageTags>efcore;repository;adapter;testability;architecture</PackageTags>
+    <Version>11.0.12</Version>
+    <PackageTags>efcore;entity-framework-core;sql-server;repository;repository-pattern;adapter;service-layer;rowversion;concurrency;testability;architecture;dotnet</PackageTags>
+    <PackageReleaseNotes>v11.0.12: First stable v11 release. This package is now a thin SQL Server layer on top of the new provider-agnostic Benday.EfCore package, which holds the base classes that used to ship here. Multi-targets .NET 10 (EF Core 10) and .NET 11 (EF Core 11). Includes UseConnectionString (with optional SQL Server provider options such as UseCompatibilityLevel), ApplyBendaySqlServerConcurrency for rowversion optimistic concurrency, SqlServerDesignTimeDbContextFactory, and the query-diagnostics command interceptor with WithQueryDiagnostics / WithQueryLogSink. Breaking from v10: base classes moved to Benday.EfCore and its namespaces; CoreFieldsEntityBase.Timestamp no longer carries [Timestamp], so call ApplyBendaySqlServerConcurrency in OnModelCreating.</PackageReleaseNotes>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageIcon>bdc_mark_128_128.png</PackageIcon>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <PackageProjectUrl>https://github.com/benday-inc/Benday.EfCore.SqlServer</PackageProjectUrl>
-    <RepositoryUrl>https://github.com/benday-inc/Benday.EfCore.SqlServer.git</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/benday-inc/Benday.EfCore</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/benday-inc/Benday.EfCore</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
   </PropertyGroup>
 
