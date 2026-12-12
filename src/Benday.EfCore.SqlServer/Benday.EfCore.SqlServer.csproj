@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <EnforceCodeStyleInBuild>True</EnforceCodeStyleInBuild>
@@ -12,16 +12,24 @@
     <Description>SQL Server wiring for Benday.EfCore: connection-string registration (UseConnectionString), rowversion optimistic concurrency (ApplyBendaySqlServerConcurrency), and a design-time DbContext factory base. Pairs with the provider-agnostic Benday.EfCore package. Hide your dependencies.</Description>
     <Authors>Benjamin Day</Authors>
     <Company>Benjamin Day Consulting, Inc.</Company>
-    <Copyright>2026</Copyright>
-    <AssemblyVersion>11.0.11.0</AssemblyVersion>
-    <Version>11.0.11-alpha</Version>
-    <PackageTags>efcore;repository;adapter;testability;architecture</PackageTags>
+    <Copyright>Copyright (c) Benjamin Day Consulting, Inc. All rights reserved.</Copyright>
+    <AssemblyVersion>11.0.12.0</AssemblyVersion>
+    <Version>11.0.12</Version>
+    <PackageTags>efcore;entity-framework-core;sql-server;repository;repository-pattern;adapter;service-layer;rowversion;concurrency;testability;architecture;dotnet</PackageTags>
+    <PackageReleaseNotes>v11.0.12: First stable v11 release. This package is now a thin SQL Server layer on top of the new provider-agnostic Benday.EfCore package, which holds the base classes that used to ship here. Multi-targets .NET 10 (EF Core 10) and .NET 11 (EF Core 11). Includes UseConnectionString (with optional SQL Server provider options such as UseCompatibilityLevel), ApplyBendaySqlServerConcurrency for rowversion optimistic concurrency, SqlServerDesignTimeDbContextFactory, and the query-diagnostics command interceptor with WithQueryDiagnostics / WithQueryLogSink. Breaking from v10: base classes moved to Benday.EfCore and its namespaces; CoreFieldsEntityBase.Timestamp no longer carries [Timestamp], so call ApplyBendaySqlServerConcurrency in OnModelCreating.</PackageReleaseNotes>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageIcon>bdc_mark_128_128.png</PackageIcon>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <PackageProjectUrl>https://github.com/benday-inc/Benday.EfCore.SqlServer</PackageProjectUrl>
-    <RepositoryUrl>https://github.com/benday-inc/Benday.EfCore.SqlServer.git</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/benday-inc/Benday.EfCore</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/benday-inc/Benday.EfCore</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
+  </PropertyGroup>
+
+  <!-- EF Core and Microsoft.Extensions.* follow the target framework's major version:
+       EF Core 10 on net10.0, EF Core 11 on net11.0 (EF Core 11 ships net11.0 assets only). -->
+  <PropertyGroup>
+    <BendayEfVersion Condition="'$(TargetFramework)' == 'net10.0'">10.0.*</BendayEfVersion>
+    <BendayEfVersion Condition="'$(TargetFramework)' == 'net11.0'">11.0.*</BendayEfVersion>
   </PropertyGroup>
 
   <ItemGroup>
@@ -40,15 +48,12 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.*" />
-    <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="10.0.*" />
-    <!-- Microsoft.Data.SqlClient 6.1.7 brings in Pkcs 9.0.11, which has known vulnerabilities
-         (GHSA-846f-f764-76mx, GHSA-2fmv-rv2c-59x7). Remove once SqlClient references a patched version. -->
-    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.*" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="$(BendayEfVersion)" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="$(BendayEfVersion)" />
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Update="Microsoft.SourceLink.GitHub" Version="10.0.401" />
+    <PackageReference Update="Microsoft.SourceLink.GitHub" Version="11.0.100" />
   </ItemGroup>
 
 </Project>

@@ -1,12 +1,19 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <IsPackable>false</IsPackable>
   </PropertyGroup>
+  <!-- EF Core and Microsoft.Extensions.* follow the target framework's major version:
+       EF Core 10 on net10.0, EF Core 11 on net11.0 (EF Core 11 ships net11.0 assets only). -->
+  <PropertyGroup>
+    <BendayEfVersion Condition="'$(TargetFramework)' == 'net10.0'">10.0.*</BendayEfVersion>
+    <BendayEfVersion Condition="'$(TargetFramework)' == 'net11.0'">11.0.*</BendayEfVersion>
+  </PropertyGroup>
+
   <ItemGroup>
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.*">
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="$(BendayEfVersion)">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>

@@ -5,7 +5,7 @@ Base classes for the repository, adapter, and service layer patterns with EF Cor
 ## About
 
 Written by Benjamin Day  
-Pluralsight Author | Microsoft MVP | Scrum.org Professional Scrum Trainer  
+Pluralsight Author | Microsoft MVP  
 https://www.benday.com  
 info@benday.com 
 

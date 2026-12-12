@@ -5,7 +5,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Project Overview
 
 Two NuGet libraries providing base classes for the repository pattern, adapter pattern, and service
-layer pattern with EF Core. **Target .NET 10 / EF Core 10.**
+layer pattern with EF Core. **Multi-targets net10.0 (EF Core 10) and net11.0 (EF Core 11)** — the
+`BendayEfVersion` property in each csproj picks the EF Core / Microsoft.Extensions major per target framework.
 
 - **`Benday.EfCore`** — the provider-agnostic core: entities, domain models, adapters, the repository
   and service-layer base classes, DI registration, and a design-time DbContext factory base. Works
@@ -49,8 +50,9 @@ dotnet pack src/Benday.EfCore.Testing
 ./start-local-dev.ps1 -Remove    # recreate the container
 ```
 
-The `benday-efcore-sqlserver` database + schema are created automatically by EF Core migrations on
-first test run. When SQL Server is unreachable the integration tests **skip** (not fail), and the
+The test databases + schema are created automatically by EF Core migrations on first test run — one
+database per target framework (`benday-efcore-sqlserver-net10`, `benday-efcore-sqlserver-net11`), because
+`dotnet test` runs both builds at once and each test wipes its database. When SQL Server is unreachable the integration tests **skip** (not fail), and the
 project sets `--ignore-exit-code 8` so an all-skipped run still exits 0.
 
 ## Architecture
@@ -113,11 +115,14 @@ Everything provider-specific is isolated here:
 
 - **`UseConnectionString<TDbContext>(connectionString)`** — extension on `EfCoreRegistrationHelper`
   (namespace `Benday.EfCore.Registration`) that calls `ConfigureDbContext(o => o.UseSqlServer(...))`.
+  Takes an optional `Action<SqlServerDbContextOptionsBuilder>` (e.g. `o => o.UseCompatibilityLevel(150)`;
+  EF Core 11 defaults to compatibility level 160 / SQL Server 2022).
 - **`ApplyBendaySqlServerConcurrency(this ModelBuilder)`** — call once at the end of
   `OnModelCreating`; maps `CoreFieldsEntityBase.Timestamp` as `rowversion` (`.IsRowVersion()`) for
   every `CoreFieldsEntityBase`-derived entity in the model. This replaces the `[Timestamp]` attribute.
 - **`SqlServerDesignTimeDbContextFactory<TContext>`** — subclass of
-  `DefaultDesignTimeDbContextFactory<TContext>` that overrides `ConfigureProvider` with `UseSqlServer`.
+  `DefaultDesignTimeDbContextFactory<TContext>` that overrides `ConfigureProvider` with `UseSqlServer`;
+  override `ConfigureSqlServer` for provider options at design time.
 - **`EfCoreDiagnosticsCommandInterceptor`** + the **`WithQueryDiagnostics` / `WithQueryLogSink`**
   registration extensions (namespace `Benday.EfCore.Registration`) — the query-diagnostics capture
   engine and its wiring. They live here rather than in the core because `DbCommandInterceptor` /
@@ -195,7 +200,7 @@ projects live under `test/`.
 - Test framework is **xUnit (xunit.v3)**, aligned with `Benday.Common.Testing` (`TestClassBase`,
   `AssertThat`, `.ShouldEqual`). Test projects are `OutputType=Exe` with
   `TestingPlatformDotnetTestSupport=true` so `dotnet test` works.
-- Integration tests expect SQL Server at `localhost`, database `benday-efcore-sqlserver`, user `sa`,
+- Integration tests expect SQL Server at `localhost`, database `benday-efcore-sqlserver-net<major>`, user `sa`,
   password `Pa$$word`; they self-skip when it's unavailable.
 - `TestApi` is the reference implementation showing how to build a complete aggregate (repository +
   adapter + `CoreFieldsServiceLayerBase` service) on top of the libraries — including the
@@ -203,7 +208,7 @@ projects live under `test/`.
   `SqlServerDesignTimeDbContextFactory` subclass.
 - Both libraries have XML doc comments on all public types/members (`GenerateDocumentationFile`).
 - The integration tests set `parallelizeTestCollections: false` in `xunit.runner.json` because every
-  test wipes the shared `benday-efcore-sqlserver` database; running test classes in parallel would let
+  test wipes its shared per-framework database; running test classes in parallel would let
   them clobber each other. `QueryDiagnosticsIntegrationTests` exercises the diagnostics stack end-to-end
   with a capturing `IEfCoreQueryLogSink` — the seed of a future `Benday.EfCore.Testing` query-count /
   N+1 assertion helper.
@@ -226,8 +231,11 @@ GitHub Actions workflow: `.github/workflows/benday-efcore.yml`
 Tests run on Microsoft.Testing.Platform (`global.json`), so use MTP options in `dotnet test` — e.g.
 `--report-xunit-trx`, not the VSTest-only `--logger "trx"` (which fails with exit code 5).
 
+**Versioning:** the three packages share one version (`Version` / `AssemblyVersion` in each csproj under
+`src/`) -- bump all three together. v11 went stable at 11.0.12, continuing the 11.0.x-alpha sequence.
+
 **Required secrets:**
-- `NUGET_API_KEY` — NuGet.org API key for publishing
+- `NUGET_USER` — NuGet.org account name for trusted publishing (OIDC); no long-lived API key
 
 **Environment:**
 - `nuget-deploy` — optional GitHub environment for approval gates on the deploy job
