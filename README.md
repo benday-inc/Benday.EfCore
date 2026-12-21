@@ -2,6 +2,14 @@
 
 Base classes for the **repository pattern**, **adapter pattern**, and **service layer pattern** with Entity Framework Core. Hide your dependencies, keep your domain models clean, and make your business logic testable without a database.
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
+| Package | Version | Downloads |
+|---------|---------|-----------|
+| [Benday.EfCore](https://www.nuget.org/packages/Benday.EfCore/) | [![NuGet](https://img.shields.io/nuget/v/Benday.EfCore.svg)](https://www.nuget.org/packages/Benday.EfCore/) | [![NuGet Downloads](https://img.shields.io/nuget/dt/Benday.EfCore.svg)](https://www.nuget.org/packages/Benday.EfCore/) |
+| [Benday.EfCore.SqlServer](https://www.nuget.org/packages/Benday.EfCore.SqlServer/) | [![NuGet](https://img.shields.io/nuget/v/Benday.EfCore.SqlServer.svg)](https://www.nuget.org/packages/Benday.EfCore.SqlServer/) | [![NuGet Downloads](https://img.shields.io/nuget/dt/Benday.EfCore.SqlServer.svg)](https://www.nuget.org/packages/Benday.EfCore.SqlServer/) |
+| [Benday.EfCore.Testing](https://www.nuget.org/packages/Benday.EfCore.Testing/) | [![NuGet](https://img.shields.io/nuget/v/Benday.EfCore.Testing.svg)](https://www.nuget.org/packages/Benday.EfCore.Testing/) | [![NuGet Downloads](https://img.shields.io/nuget/dt/Benday.EfCore.Testing.svg)](https://www.nuget.org/packages/Benday.EfCore.Testing/) |
+
 Targets .NET 10.0 (EF Core 10) and .NET 11.0 (EF Core 11).
 
 Written by Benjamin Day  

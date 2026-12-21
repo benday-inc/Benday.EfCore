@@ -10,9 +10,9 @@ https://www.benday.com
 info@benday.com 
 
 *Got ideas for git repo sync features you'd like to see? Found a bug? 
-Let us know by submitting an [issue](https://github.com/benday-inc/Benday.EfCore.SqlServer/issues)*. *Want to contribute? Submit a pull request.*
+Let us know by submitting an [issue](https://github.com/benday-inc/Benday.EfCore/issues)*. *Want to contribute? Submit a pull request.*
 
-[Source code](https://github.com/benday-inc/Benday.EfCore.SqlServer)
+[Source code](https://github.com/benday-inc/Benday.EfCore)
 
 [API Documentation](api/index.md)
 
